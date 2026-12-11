@@ -99,7 +99,7 @@ video-rewards-rwanda/
 
 ### Prerequisites
 
-- Node.js (v18+)
+- Node.js (v20.19+ or v22.12+)
 - MySQL Server
 - npm or yarn
 
@@ -117,8 +117,14 @@ For an existing database, apply `database/migrations/002-add-account-security.sq
 ```powershell
 npm --prefix backend install
 Copy-Item backend\.env.example backend\.env
-# Edit backend\.env with your database credentials and API keys
+# Set JWT_SECRET to a unique random value and configure database credentials in backend\.env
 npm --prefix backend run dev
+```
+
+Generate a JWT secret with:
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
 The backend server will run on `http://localhost:5000`

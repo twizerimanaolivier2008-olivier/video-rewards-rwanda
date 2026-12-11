@@ -5,7 +5,10 @@ import User from '../models/User.js';
 import Transaction from '../models/Transaction.js';
 import ReferralEarning from '../models/ReferralEarning.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be configured before starting the backend.');
+}
 const REGISTRATION_FEE = 4750;
 const DATABASE_UNAVAILABLE_CODES = new Set([
   'ECONNREFUSED',
